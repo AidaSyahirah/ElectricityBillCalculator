@@ -6,6 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/light_background"
+    android:fillViewport="true"
+    android:scrollbars="vertical"
     tools:context=".AboutActivity">
 
     <LinearLayout
@@ -102,8 +104,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="1. Open the Calculator page.&#10;&#10;2. Select the billing month.&#10;&#10;3. Enter electricity consumption in kWh.&#10;&#10;4. Select a rebate percentage using the slider.&#10;&#10;5. Press Calculate to view the electricity charges and final cost.&#10;&#10;6. Press Save to store the bill in the database.&#10;&#10;7. Open Bill History to view previously saved bills.&#10;&#10;8. Select a bill to view, update or delete its information."
             android:textSize="14sp"
+            android:text="1. Launch the Electricity Bill Calculator application to access the Home Page.&#10;&#10;2. Select Electricity Bill Calculator from the main menu.&#10;&#10;3. Select the billing month.&#10;&#10;4. Enter your electricity consumption in kWh (1–1000).&#10;&#10;5. Select a rebate percentage using the slider (0%–5%).&#10;&#10;6. Press Calculate Bill to view the total charges and final cost.&#10;&#10;7. Press Save Bill to store the calculation in the database.&#10;&#10;8. Press Back to Home to return to the main menu.&#10;&#10;9. Select Bill History to view previously saved electricity bills.&#10;&#10;10. Select a bill record to view its details. You can update or delete the selected bill.&#10;&#10;11. Select About to view the application and student information."
             android:textColor="@color/black"
             android:padding="6dp" />
 

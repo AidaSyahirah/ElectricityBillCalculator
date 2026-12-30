@@ -27,9 +27,7 @@ public class MainActivity extends AppCompatActivity {
 
     Button buttonCalculate;
     Button buttonSave;
-    Button buttonHistory;
-    Button buttonAbout;
-
+    Button buttonBack;
     DataHelper dbHelper;
 
     double totalCharges = 0;
@@ -57,8 +55,7 @@ public class MainActivity extends AppCompatActivity {
 
         buttonCalculate = findViewById(R.id.buttonCalculate);
         buttonSave = findViewById(R.id.buttonSave);
-        buttonHistory = findViewById(R.id.buttonHistory);
-        buttonAbout = findViewById(R.id.buttonAbout);
+        buttonBack = findViewById(R.id.buttonBack);
 
         dbHelper = new DataHelper(this);
 
@@ -182,33 +179,13 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
 
-        // History Button
-        buttonHistory.setOnClickListener(
+        buttonBack.setOnClickListener(
                 new View.OnClickListener() {
-
                     @Override
                     public void onClick(View v) {
 
-                        Intent intent = new Intent(
-                                MainActivity.this,
-                                HistoryActivity.class);
+                        finish();
 
-                        startActivity(intent);
-                    }
-                });
-
-        // About Button
-        buttonAbout.setOnClickListener(
-                new View.OnClickListener() {
-
-                    @Override
-                    public void onClick(View v) {
-
-                        Intent intent = new Intent(
-                                MainActivity.this,
-                                AboutActivity.class);
-
-                        startActivity(intent);
                     }
                 });
 

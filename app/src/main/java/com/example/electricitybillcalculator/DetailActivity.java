@@ -134,6 +134,125 @@ public class DetailActivity extends AppCompatActivity {
                         }
                     }
                 });
+// Update Button
+        buttonUpdate.setOnClickListener(
+                new View.OnClickListener() {
+
+                    @Override
+                    public void onClick(View v) {
+
+                        String month = editMonth.getText().toString().trim();
+                        String unitsInput = editUnits.getText().toString().trim();
+                        String rebateInput = editRebate.getText().toString().trim();
+
+                        if (month.isEmpty() || unitsInput.isEmpty()
+                                || rebateInput.isEmpty()) {
+
+                            Toast.makeText(
+                                    DetailActivity.this,
+                                    "Please complete all information",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+
+                            return;
+                        }
+
+                        try {
+
+                            int units = Integer.parseInt(unitsInput);
+                            double rebate = Double.parseDouble(rebateInput);
+
+                            if (units < 1 || units > 1000
+                                    || rebate < 0 || rebate > 5) {
+
+                                Toast.makeText(
+                                        DetailActivity.this,
+                                        "Please enter valid information",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                                return;
+                            }
+
+                            // Recalculate electricity charges
+                            double totalCharges;
+
+                            if (units <= 200) {
+                                totalCharges = units * 0.218;
+                            }
+                            else if (units <= 300) {
+                                totalCharges = (200 * 0.218)
+                                        + ((units - 200) * 0.334);
+                            }
+                            else if (units <= 600) {
+                                totalCharges = (200 * 0.218)
+                                        + (100 * 0.334)
+                                        + ((units - 300) * 0.516);
+                            }
+                            else {
+                                totalCharges = (200 * 0.218)
+                                        + (100 * 0.334)
+                                        + (300 * 0.516)
+                                        + ((units - 600) * 0.546);
+                            }
+
+                            // Calculate final cost after rebate
+                            double finalCost = totalCharges
+                                    - (totalCharges * rebate / 100.0);
+
+                            // Display updated calculation
+                            editTotal.setText(String.format("%.2f", totalCharges));
+                            editFinal.setText(String.format("%.2f", finalCost));
+
+                            // Update SQLite database
+                            SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+                            ContentValues values = new ContentValues();
+
+                            values.put("month", month);
+                            values.put("units", units);
+                            values.put("total", totalCharges);
+                            values.put("rebate", rebate);
+                            values.put("final_cost", finalCost);
+
+                            int result = db.update(
+                                    "bills",
+                                    values,
+                                    "id = ?",
+                                    new String[]{String.valueOf(billId)}
+                            );
+
+                            db.close();
+
+                            if (result > 0) {
+
+                                Toast.makeText(
+                                        DetailActivity.this,
+                                        "Bill successfully updated",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+
+                                finish();
+
+                            } else {
+
+                                Toast.makeText(
+                                        DetailActivity.this,
+                                        "Unable to update bill",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+                            }
+
+                        } catch (NumberFormatException e) {
+
+                            Toast.makeText(
+                                    DetailActivity.this,
+                                    "Please enter valid numbers",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                        }
+                    }
+                });
 
         // Delete Button
         buttonDelete.setOnClickListener(

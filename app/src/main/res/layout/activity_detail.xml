@@ -70,6 +70,7 @@
             android:layout_height="wrap_content"
             android:hint="Total charges"
             android:inputType="numberDecimal"
+            android:enabled="false"
             android:backgroundTint="@color/purple" />
 
         <TextView
@@ -102,6 +103,7 @@
             android:layout_height="wrap_content"
             android:hint="Final cost"
             android:inputType="numberDecimal"
+            android:enabled="false"
             android:backgroundTint="@color/purple" />
 
         <Button
